@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /api/
 
-Sitemap: https://mobile-garage-six.vercel.app/sitemap.xml
+Sitemap: https://mobilegarage.co.ke/sitemap.xml

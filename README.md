@@ -33,6 +33,10 @@ node scripts/smoke.mjs                  # end-to-end test of both apps (needs an
 
 `scripts/seed.mjs` loaded the first content (from the Google Maps listing) and refuses to run again once content exists. `db/schema.sql` and `db/web-grants.sql` document the schema; the roles were created by migration `mgarage_role_and_schema`.
 
+## Domain
+
+`mobilegarage.co.ke`, registered at Truehost with nameservers `ns1/ns2.vercel-dns.com`, so DNS is managed in Vercel. `www` redirects to the apex. `SITE_URL=https://mobilegarage.co.ke` is set on both projects. The admin stays on https://mobile-garage-console.vercel.app.
+
 ## Deploy
 
 ```bash
