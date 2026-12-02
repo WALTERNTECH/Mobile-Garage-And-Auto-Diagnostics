@@ -1,6 +1,6 @@
 import { icon, whatsappIcon } from './icons.js';
 
-const ASSET_V = '2';
+const ASSET_V = '3';
 
 // Google tag (Tag Manager container) from the client's Google Ads account. GTM_ID env overrides it.
 const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.GTM_ID || '') ? process.env.GTM_ID : 'GTM-NT83RJFH';
@@ -10,6 +10,14 @@ const googleTag = `<script async src="https://www.googletagmanager.com/gtm.js?id
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
 </script>`;
+// Google Ads conversion targets from the admin (Search, social & Ads). Only complete, valid ones are sent.
+function adsConfig(b) {
+  const a = b.ads || {};
+  if (!/^AW-\d{6,14}$/.test(a.id || '')) return null;
+  const out = {};
+  for (const k of ['call', 'whatsapp', 'booking']) if (/^[A-Za-z0-9_-]{6,40}$/.test(a[k] || '')) out[k] = `${a.id}/${a[k]}`;
+  return Object.keys(out).length ? out : null;
+}
 const googleTagNoscript = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
 export function esc(v) {
@@ -490,7 +498,7 @@ ${faqs.length ? `<section class="section faq" id="faq">
 
 </main>
 ${footer(b, L, services)}
-<script>window.__MG__=${JSON.stringify({ wa: b.whatsapp, name: b.shortName }).replace(/</g, '\\u003c')}</script>
+<script>window.__MG__=${JSON.stringify({ wa: b.whatsapp, name: b.shortName, ads: adsConfig(b) }).replace(/</g, '\\u003c')}</script>
 ${scripts()}
 </body></html>`;
 }
@@ -562,7 +570,7 @@ ${others.length ? `<section class="section">
 </section>` : ''}
 </main>
 ${footer(b, L, services)}
-<script>window.__MG__=${JSON.stringify({ wa: b.whatsapp, name: b.shortName }).replace(/</g, '\\u003c')}</script>
+<script>window.__MG__=${JSON.stringify({ wa: b.whatsapp, name: b.shortName, ads: adsConfig(b) }).replace(/</g, '\\u003c')}</script>
 ${scripts()}
 </body></html>`;
 }

@@ -21,7 +21,7 @@ export const NAV = [
       { to: '/settings/hours', label: 'Opening hours', icon: 'clock' },
       { to: '/settings/homepage', label: 'Homepage text', icon: 'edit' },
       { to: '/settings/announcement', label: 'Announcement bar', icon: 'megaphone' },
-      { to: '/settings/seo', label: 'Search & social', icon: 'search' },
+      { to: '/settings/seo', label: 'Search, social & Ads', icon: 'search' },
     ],
   },
   {

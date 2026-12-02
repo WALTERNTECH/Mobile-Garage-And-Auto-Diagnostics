@@ -187,13 +187,19 @@
   }
 
   /* Conversion events for Google Ads / Tag Manager: call, WhatsApp, booking */
+  const ads = (window.__MG__ && window.__MG__.ads) || {};
   const track = (event, extra = {}) => { try { (window.dataLayer = window.dataLayer || []).push({ event, ...extra }); } catch { /* ignore */ } };
+  // Google Ads conversion through the page's Google tag (gtag is defined in <head>).
+  const convert = (kind, extra = {}) => {
+    if (!ads[kind] || typeof window.gtag !== 'function') return;
+    try { window.gtag('event', 'conversion', { send_to: ads[kind], ...extra }); } catch { /* ignore */ }
+  };
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;
     const href = a.getAttribute('href') || '';
-    if (href.startsWith('tel:')) track('click_call', { link_url: href });
-    else if (href.includes('wa.me/')) track('click_whatsapp', { link_url: href.split('?')[0] });
+    if (href.startsWith('tel:')) { track('click_call', { link_url: href }); convert('call'); }
+    else if (href.includes('wa.me/')) { track('click_whatsapp', { link_url: href.split('?')[0] }); convert('whatsapp'); }
   }, true);
 
   /* Booking form */
@@ -243,6 +249,7 @@
         a.textContent = 'Send on WhatsApp';
         msg.append(strong, p, a);
         track('booking_submit', { booking_ref: out.ref, service: data.service || '' });
+        convert('booking', { transaction_id: out.ref });
         form.reset();
       } catch (err) {
         msg.className = 'form-msg err';

@@ -9,7 +9,7 @@ const TITLES = {
   hours: ['Opening hours', 'Shown on the website, and used for the live "Open now" badge (Nairobi time).'],
   homepage: ['Homepage text', 'The headline, the "why us" section and the three steps.'],
   announcement: ['Announcement bar', 'A thin bar across the top of every page. Use it for offers, holidays or closures.'],
-  seo: ['Search & social', 'How the website shows on Google and when shared, plus social links.'],
+  seo: ['Search, social & Ads', 'How the website shows on Google and when shared, social links, and Google Ads conversions.'],
 };
 
 function Points({ items, onChange }) {
@@ -45,7 +45,7 @@ export default function Settings({ section }) {
         { title: 'We come and scan', body: 'We arrive with the scan tool and kit, read the fault codes and check the car properly.' },
         { title: 'Explain, then fix', body: 'We walk you through what we found and the options. Then we fix it, often right there.' },
       ];
-      val.hero ||= {}; val.about ||= { points: [] }; val.about.points ||= []; val.announcement ||= {}; val.social ||= {}; val.seo ||= {};
+      val.hero ||= {}; val.about ||= { points: [] }; val.about.points ||= []; val.announcement ||= {}; val.social ||= {}; val.seo ||= {}; val.ads ||= {};
       setOrig(JSON.stringify(val)); setV(val); setAt(r.updated_at);
     }).catch((e) => toast(e.message, 'err'));
   }, [toast]);
@@ -199,6 +199,15 @@ export default function Settings({ section }) {
               <Field label="Instagram" wide><input {...inp('social.instagram')} maxLength={300} placeholder="https://instagram.com/…" /></Field>
               <Field label="TikTok" wide><input {...inp('social.tiktok')} maxLength={300} placeholder="https://tiktok.com/@…" /></Field>
             </div>
+          </Card>
+          <Card title="Google Ads conversions" sub="Counts calls, WhatsApp taps and booking requests from the website as conversions in Google Ads. Leave a label empty to stop counting that action.">
+            <div className="form-grid">
+              <Field label="Google Ads ID" wide hint="Starts with AW-. Shown in Google Ads on each conversion action's tag setup."><input {...inp('ads.id')} maxLength={20} placeholder="AW-18577114137" /></Field>
+              <Field label="Call conversion label" hint="Fires when someone taps a phone number."><input {...inp('ads.call')} maxLength={60} /></Field>
+              <Field label="WhatsApp conversion label" hint="Fires when someone taps a WhatsApp button."><input {...inp('ads.whatsapp')} maxLength={60} /></Field>
+              <Field label="Booking conversion label" wide hint="Fires when the booking form is sent successfully."><input {...inp('ads.booking')} maxLength={60} /></Field>
+            </div>
+            <p className="muted small">The label is the part after the slash in <span className="mono">send_to: 'AW-…/label'</span>. Pasting the whole <span className="mono">AW-…/label</span> also works.</p>
           </Card>
         </div>
       )}

@@ -103,7 +103,19 @@ function cleanBusiness(b) {
     announcement: { enabled: !!b.announcement?.enabled, text: s(b.announcement?.text, 140), link: s(b.announcement?.link, 300) },
     social: { facebook: url(b.social?.facebook), instagram: url(b.social?.instagram), tiktok: url(b.social?.tiktok) },
     seo: { title: s(b.seo?.title, 90), description: s(b.seo?.description, 200) },
+    // Google Ads conversion actions: account ID (AW-…) and one label per action.
+    ads: {
+      id: s(b.ads?.id, 20).toUpperCase(),
+      call: s(b.ads?.call, 40), whatsapp: s(b.ads?.whatsapp, 40), booking: s(b.ads?.booking, 40),
+    },
   };
+  if (out.ads.id && !/^AW-\d{6,14}$/.test(out.ads.id)) throw bad('Google Ads ID must look like AW-18577114137');
+  for (const k of ['call', 'whatsapp', 'booking']) {
+    const v = out.ads[k];
+    if (v.includes('/')) out.ads[k] = v.split('/').pop(); // pasted "AW-…/label": keep the label
+    if (out.ads[k] && !/^[A-Za-z0-9_-]{6,40}$/.test(out.ads[k])) throw bad(`The ${k} conversion label looks wrong. Paste only the part after the slash.`);
+    if (out.ads[k] && !out.ads.id) throw bad('Add the Google Ads ID (AW-…) before conversion labels.');
+  }
   if (!out.name) throw bad('Business name is required');
   if (!/^\+?\d{9,15}$/.test(out.phoneIntl)) throw bad('International phone must look like +254723595977');
   if (!/^\d{9,15}$/.test(out.whatsapp)) throw bad('WhatsApp number must be digits only, like 254723595977');
