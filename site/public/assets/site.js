@@ -186,6 +186,16 @@
     new IntersectionObserver(([en]) => dock.classList.toggle('away', en.isIntersecting), { threshold: 0.15 }).observe(book);
   }
 
+  /* Conversion events for Google Ads / Tag Manager: call, WhatsApp, booking */
+  const track = (event, extra = {}) => { try { (window.dataLayer = window.dataLayer || []).push({ event, ...extra }); } catch { /* ignore */ } };
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    const href = a.getAttribute('href') || '';
+    if (href.startsWith('tel:')) track('click_call', { link_url: href });
+    else if (href.includes('wa.me/')) track('click_whatsapp', { link_url: href.split('?')[0] });
+  }, true);
+
   /* Booking form */
   $$('[data-book]').forEach((form) => {
     const msg = $('[data-msg]', form);
@@ -232,6 +242,7 @@
         a.target = '_blank'; a.rel = 'noopener';
         a.textContent = 'Send on WhatsApp';
         msg.append(strong, p, a);
+        track('booking_submit', { booking_ref: out.ref, service: data.service || '' });
         form.reset();
       } catch (err) {
         msg.className = 'form-msg err';

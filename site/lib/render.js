@@ -1,6 +1,16 @@
 import { icon, whatsappIcon } from './icons.js';
 
-const ASSET_V = '1';
+const ASSET_V = '2';
+
+// Google tag (Tag Manager container) from the client's Google Ads account. GTM_ID env overrides it.
+const GTM_ID = /^GTM-[A-Z0-9]+$/.test(process.env.GTM_ID || '') ? process.env.GTM_ID : 'GTM-NT83RJFH';
+const googleTag = `<script async src="https://www.googletagmanager.com/gtm.js?id=${GTM_ID}"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>`;
+const googleTagNoscript = `<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>`;
 
 export function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -69,6 +79,7 @@ function head({ b, title, description, canonical, ogImage, jsonLd }) {
   gtag('js', new Date());
 </script>
 <meta charset="utf-8">
+${googleTag}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
@@ -284,6 +295,7 @@ export function renderHome(c, origin) {
 
   return `${head({ b, title: b.seo?.title || b.name, description: b.seo?.description || b.tagline, canonical: origin + '/', ogImage: firstImg ? origin + img(firstImg) : '', jsonLd: jsonLd(b, origin, services) })}
 <body data-hours='${esc(JSON.stringify(b.hours || []))}'>
+${googleTagNoscript}
 <a class="skip" href="#main">Skip to content</a>
 ${header(b, L, true)}
 <main id="main">
@@ -504,6 +516,7 @@ export function renderService(c, slug, origin) {
   };
   return `${head({ b, title: `${s.title} in Nairobi | ${b.name}`, description: s.summary, canonical: `${origin}/services/${s.slug}`, ogImage: s.images?.[0] ? origin + img(s.images[0].id) : '', jsonLd: ld })}
 <body data-hours='${esc(JSON.stringify(b.hours || []))}'>
+${googleTagNoscript}
 <a class="skip" href="#main">Skip to content</a>
 ${header(b, L, false)}
 <main id="main">
@@ -565,6 +578,7 @@ export function renderNotFound(c, origin) {
   const L = links(b);
   return `${head({ b, title: `Page not found | ${b.name}`, description: b.tagline, canonical: origin + '/' })}
 <body>
+${googleTagNoscript}
 ${header(b, L, false)}
 <main id="main" class="nf wrap">
   <p class="mono eyebrow">Error 404 · page not found</p>
