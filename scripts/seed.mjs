@@ -15,7 +15,7 @@ const { rows: [{ n }] } = await db.query('select count(*)::int n from settings')
 if (n > 0) { console.log('Content already present; nothing done.'); await db.end(); process.exit(0); }
 
 const alts = {
-  p1: 'Mobile Garage workshop with jacks, stands and tools on Limuru Road',
+  p1: 'Mobile Garage workshop with jacks, stands and tools on Northern Bypass Road',
   p2: 'Mechanic working on a BMW engine under the bonnet',
   p3: 'Close-up of engine repair work on the cylinder head',
   p5: 'Car in the Mobile Garage workshop',

@@ -57,6 +57,8 @@ function hoursSummary(hours = []) {
   return groups.map((g) => `${g.from.slice(0, 3)}${g.to !== g.from ? `–${g.to.slice(0, 3)}` : ''} ${g.label}`).join(' · ');
 }
 const openDays = (hours = []) => hours.filter((h) => !h.closed).length;
+// Town for structured data: the last part of the address ("…, opposite Tuscany, Kiambu" → "Kiambu").
+const locality = (b) => String(b.address || '').split(',').map((x) => x.trim()).filter(Boolean).pop() || 'Nairobi';
 
 const DEFAULT_STEPS = [
   { title: 'Call or WhatsApp', body: 'Tell us the car, where it is and what it is doing, and we agree a time to come out.' },
@@ -262,7 +264,7 @@ function jsonLd(b, origin, services) {
     url: origin + '/',
     telephone: b.phoneIntl,
     image: services.find((s) => s.images?.length) ? origin + img(services.find((s) => s.images?.length).images[0].id) : undefined,
-    address: { '@type': 'PostalAddress', streetAddress: b.address, addressLocality: 'Nairobi', addressCountry: 'KE' },
+    address: { '@type': 'PostalAddress', streetAddress: b.address, addressLocality: locality(b), addressCountry: 'KE' },
     geo: b.lat ? { '@type': 'GeoCoordinates', latitude: b.lat, longitude: b.lng } : undefined,
     hasMap: b.mapsUrl,
     openingHoursSpecification: (b.hours || []).filter((h) => !h.closed).map((h) => ({
@@ -513,7 +515,7 @@ export function renderService(c, slug, origin) {
   const hl = Array.isArray(s.highlights) ? s.highlights : [];
   const ld = {
     '@context': 'https://schema.org', '@type': 'Service', name: s.title, description: s.summary,
-    provider: { '@type': 'AutoRepair', name: b.name, telephone: b.phoneIntl, address: { '@type': 'PostalAddress', streetAddress: b.address, addressLocality: 'Nairobi', addressCountry: 'KE' } },
+    provider: { '@type': 'AutoRepair', name: b.name, telephone: b.phoneIntl, address: { '@type': 'PostalAddress', streetAddress: b.address, addressLocality: locality(b), addressCountry: 'KE' } },
     areaServed: 'Nairobi',
   };
   return `${head({ b, title: `${s.title} in Nairobi | ${b.name}`, description: s.summary, canonical: `${origin}/services/${s.slug}`, ogImage: s.images?.[0] ? origin + img(s.images[0].id) : '', jsonLd: ld })}

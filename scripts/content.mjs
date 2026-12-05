@@ -7,13 +7,13 @@ export const business = {
   phoneIntl: '+254723595977',
   whatsapp: '254723595977',
   email: '',
-  address: 'Limuru Road, Nairobi',
-  plusCode: 'QQQR+H5 Nairobi',
-  lat: -1.2110885,
-  lng: 36.7904054,
+  address: 'Northern Bypass Road, opposite Tuscany, Kiambu',
+  plusCode: 'QQVQ+X2 Nairobi',
+  lat: -1.2050097,
+  lng: 36.787532,
   mapsUrl: 'https://maps.app.goo.gl/JeqeSwUGnEToeRAt7',
   rating: 4.8,
-  reviewCount: 35,
+  reviewCount: 37,
   hours: [
     { day: 'Monday', open: '07:30', close: '18:30', closed: false },
     { day: 'Tuesday', open: '07:30', close: '18:30', closed: false },
@@ -24,7 +24,7 @@ export const business = {
     { day: 'Sunday', open: '10:30', close: '18:00', closed: false },
   ],
   hero: {
-    eyebrow: 'Mobile mechanic · Limuru Road, Nairobi',
+    eyebrow: 'Mobile mechanic · Northern Bypass, Kiambu',
     title: 'The garage that comes to your car.',
     subtitle: 'Computer diagnostics and repairs at your home, office or roadside. We find the fault, explain it clearly, and get you moving again.',
   },
@@ -35,7 +35,7 @@ export const business = {
       'We come to you: home, office, or where you broke down',
       'Computer diagnostics before guesswork',
       'Clear explanation of the fault and the options',
-      'Workshop on Limuru Road for bigger jobs',
+      'Workshop on Northern Bypass, opposite Tuscany',
     ],
   },
   announcement: { enabled: false, text: '', link: '' },
@@ -51,7 +51,7 @@ export const slides = [
   { photo: 'p2', eyebrow: 'On-site repairs', title: 'Fixed where your car stands', subtitle: 'Diagnostics and repairs at your home, office or roadside.', cta_label: 'Book a mechanic', cta_href: '#book' },
   { photo: 'p7', eyebrow: 'Breakdown call-outs', title: 'Stuck at night? Call us.', subtitle: 'Customers have called late at night and had us there fast.', cta_label: 'Call now', cta_href: 'tel' },
   { photo: 'p3', eyebrow: 'Engine & timing', title: 'Precise engine work', subtitle: 'Misfires, timing faults and check-engine lights, traced to the cause.', cta_label: 'See services', cta_href: '#services' },
-  { photo: 'p5', eyebrow: 'Our workshop', title: 'Fully kitted on Limuru Road', subtitle: 'Jacks, stands and tools ready for the bigger jobs.', cta_label: 'Get directions', cta_href: 'maps' },
+  { photo: 'p5', eyebrow: 'Our workshop', title: 'Fully kitted on Northern Bypass', subtitle: 'Jacks, stands and tools ready for the bigger jobs.', cta_label: 'Get directions', cta_href: 'maps' },
 ];
 
 export const services = [
@@ -120,7 +120,7 @@ export const testimonials = [
 ];
 
 export const faqs = [
-  { question: 'Do you come to me?', answer: 'Yes. We are a mobile garage: we come to your home, office or wherever the car has stopped, in Nairobi and nearby. Bigger jobs can be done at our workshop on Limuru Road.' },
+  { question: 'Do you come to me?', answer: 'Yes. We are a mobile garage: we come to your home, office or wherever the car has stopped, in Nairobi and nearby. Bigger jobs can be done at our workshop on Northern Bypass Road, opposite Tuscany.' },
   { question: 'How much does a diagnostic cost?', answer: 'It depends on the vehicle and where you are. Call or WhatsApp 0723 595977 with your make, model and location and we will give you a price before we come.' },
   { question: 'Can you fix the car on the spot?', answer: 'Many faults, yes. When a repair needs parts or the workshop, we explain what we found, what it will cost, and arrange the next step with you.' },
   { question: 'Which cars do you work on?', answer: 'Most makes and models. Tell us the make, model and year when you book so we bring the right tools.' },
